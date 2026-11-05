@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- scripts/build_site.py ile üretilir: yapı site/templates, metinler site/locales. Elle düzenleme. -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoulderFling — Fırlat. Yakala. Tepeye çık.</title>
+<meta name="description" content="BoulderFling tek parmakla oynanan bir iPhone tırmanış oyunu: tırmanıcıyı tutamaktan tutamağa sapan gibi fırlat, zile rakipten önce bas. Reklam yok, hesap yok, takip yok.">
+<meta name="theme-color" content="#0c173c">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://selahattincincin.github.io/boulderfling-site/">
+<link rel="alternate" hreflang="tr" href="https://selahattincincin.github.io/boulderfling-site/tr/">
+<link rel="alternate" hreflang="x-default" href="https://selahattincincin.github.io/boulderfling-site/">
+</head>
+<body>
+<nav class="topnav">
+  <a class="navbrand" href="../tr/index.html">BOULDERFLING</a>
+  <div class="navlinks">
+    <a href="../tr/index.html#play">Oyna</a>
+    <a href="../tr/index.html#modes">Modlar</a>
+    <a href="../tr/index.html#support">Destek</a>
+    <a href="../tr/privacy.html">Gizlilik</a>
+  </div>
+  <div class="langs">
+    <a href="../" hreflang="en">English</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="splat s1"></div><div class="splat s2"></div><div class="splat s3"></div><div class="splat s4"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="logo"><span>BOULDER</span><span class="logo-b">FLING</span></h1>
+      <p class="tagline">Fırlat. Yakala. Tepeye çık.</p>
+      <p class="lead">Sevimli ama kararlı bir tırmanıcı. 15 metrelik sürat duvarı. Yan şeritte <strong>beklemeyen</strong> bir rakip. Geri çek, bırak, PERFECT yakalamaları FLOW'a bağla.</p>
+      <div class="cta">
+        <a class="btn primary" href="#play">Tarayıcıda dene</a>
+        <a class="btn ghost" href="#modes">Modlara bak</a>
+      </div>
+      <ul class="chips">
+        <li>iPhone ve iPad</li>
+        <li>Tek parmak</li>
+        <li>Çevrimdışı</li>
+        <li>Ücretsiz</li>
+        <li>Reklamsız</li>
+      </ul>
+    </div>
+    <div class="hero-wall" aria-hidden="true">
+      <div class="wall">
+        <div class="lane">
+          <i class="h jug" style="left:28%;bottom:8%"></i><i class="h pinch" style="left:62%;bottom:20%"></i>
+          <i class="h crimp" style="left:30%;bottom:33%"></i><i class="h jug" style="left:66%;bottom:46%"></i>
+          <i class="h sloper" style="left:34%;bottom:59%"></i><i class="h pinch" style="left:60%;bottom:72%"></i>
+          <i class="h volume" style="left:40%;bottom:84%"></i><i class="buzzer" style="left:50%;bottom:95%"></i>
+          <div class="climber you"><i class="head"></i><i class="body"></i></div>
+        </div>
+        <div class="lane">
+          <i class="h jug" style="left:28%;bottom:8%"></i><i class="h pinch" style="left:62%;bottom:20%"></i>
+          <i class="h crimp" style="left:30%;bottom:33%"></i><i class="h jug" style="left:66%;bottom:46%"></i>
+          <i class="h sloper" style="left:34%;bottom:59%"></i><i class="h pinch" style="left:60%;bottom:72%"></i>
+          <i class="h volume" style="left:40%;bottom:84%"></i><i class="buzzer" style="left:50%;bottom:95%"></i>
+          <div class="climber bot"><i class="head"></i><i class="body"></i></div>
+        </div>
+      </div>
+      <div class="pad"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="play">
+    <div class="wrap">
+      <h2 class="big">BURADA OYNA.</h2>
+      <p class="sub">Gerçek mekaniğin minyatürü. Duvarın herhangi bir yerinden geri çekip bırak. Zile bottan önce ulaş.</p>
+      <div class="demo">
+        <canvas id="demo" width="360" height="520" aria-label="Mini BoulderFling: tırmanıcıyı duvarda yukarı fırlatmak için sürükle"></canvas>
+        <div class="demo-side">
+          <div class="score"><span class="who you">SEN</span><div class="bar"><i id="barYou"></i></div></div>
+          <div class="score"><span class="who bot">BOT</span><div class="bar"><i id="barBot"></i></div></div>
+          <div class="clock" id="clock">0.00</div>
+          <p class="demo-hint" id="demoMsg">Aşağı çekip bırak. Sıradaki tutamağı yakala.</p>
+          <button class="btn primary" id="demoStart" type="button">Başla</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="moves">
+    <div class="wrap">
+      <h2 class="big">FIRLAT. YAKALA. TEPEYE ÇIK.</h2>
+      <div class="cards three">
+        <article class="card">
+          <div class="glyph fling"></div>
+          <h3>FIRLAT</h3>
+          <p>Tutamakta asılıyken parmağını ekranın herhangi bir yerinde geri çek. Tırmanıcı çömelir, noktalı yörünge belirir. Bırakınca <strong>ters yöne sıçrar</strong>. Uzun çekiş, büyük sıçrayış.</p>
+        </article>
+        <article class="card">
+          <div class="glyph catch"></div>
+          <h3>YAKALA</h3>
+          <p>Bir tutamağın içinden geç, tutunursun. Tam merkez <strong>PERFECT</strong>, yakın İYİ, kenar KAYDI ve pompa yakar. Üst üste dört PERFECT <strong>FLOW</strong>'u yakar.</p>
+        </article>
+        <article class="card">
+          <div class="glyph top"></div>
+          <h3>TEPEYE ÇIK</h3>
+          <p>Tepedeki zile bas. Sürat duvarında saat durur; Boulder'da bitirdiğin, düşmediğin ve par'ı geçtiğin için yıldız alırsın. Sonra: <strong>bir daha</strong>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="holds">
+    <div class="wrap">
+      <h2 class="big">RENK, TUTAMAĞI SÖYLER.</h2>
+      <p class="sub">Küçüklerde asılı kalmak kol pompalar, büyükler dinlendirir. Her fırlatma biraz pompa yakar. Pompa dolunca el açılır.</p>
+      <div class="holds">
+        <div class="hold-card"><i class="h jug"></i><b>Jug</b><span>Büyük, dost, dinlendirir</span></div>
+        <div class="hold-card"><i class="h pinch"></i><b>Pinch</b><span>Dürüst. Hafif pompa</span></div>
+        <div class="hold-card"><i class="h crimp"></i><b>Crimp</b><span>Minik. Çabuk yorar</span></div>
+        <div class="hold-card"><i class="h sloper"></i><b>Sloper</b><span>Yalnızca PERFECT tutar</span></div>
+        <div class="hold-card"><i class="h volume"></i><b>Volume</b><span>Kocaman ve rahat</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="modes">
+    <div class="wrap">
+      <h2 class="big">YUKARIYA ALTI YOL.</h2>
+      <ol class="modes">
+        <li class="mode">
+          <span class="num">01</span>
+          <div><h3>SÜRAT DUVARI </h3><p>Yarışma sürat tırmanışından esinli 15 metrelik standart rota. Üç bip, sonra BAŞLA; bip'ten önce fırlatmak <strong>yanlış başlangıç</strong>. Yan şeritte bir rakip: Çaylak, Pro, Efsane ya da kendi en iyi turunun <strong>hayaleti</strong>. 5 ve 10 m'de ara süreler, bronzdan altına madalyalar.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">02</span>
+          <div><h3>BOULDER </h3><p>V0'dan V10'a kısa ve yoğun problemler: on bir elle kurulmuş imza problemi artı tohumlu olanlar. Az tutamak, par süresi ve üç deneme. Kırılgan tutamaklar arkandan kopar, buz yalnızca PERFECT tutar, tebeşir torbası sonraki yakalamaları genişletir. Bitir, düşmeden bitir, hızlı bitir: üç yıldız.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">03</span>
+          <div><h3>SONSUZ TIRMANIŞ </h3><p>Hiç bitmeyen ve hiç tekrarlamayan duvar. Tutamaklar küçülür, aralıklar açılır, rüzgâr fırlatmanı iter, salon kayaya, buza ve geceye döner. Quickdraw bir düşüş daha hak verir; pompa kırmızıyken adrenalin zamanı yavaşlatır. Skor = yükseklik × combo.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">04</span>
+          <div><h3>GÜNÜN ROTASI </h3><p>Her gün herkese aynı tohumlu problem; pazartesi V2'den hafta sonu V8'e. Seriyi bozma.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">05</span>
+          <div><h3>2 OYUNCU, 1 TELEFON </h3><p>Sol parmak, sağ parmak, iki şerit, bir zil. Kurulum yok.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">06</span>
+          <div><h3>ROTA EDİTÖRÜ </h3><p>Duvara tutamak koy, sürükle, türünü seç, dene ve arkadaşlarının yapıştırabileceği kısa bir BF1: kodu olarak paylaş.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="rival">
+    <div class="wrap">
+      <h2 class="big">YAN ŞERİTTEKİ RAKİP.</h2>
+      <p class="sub">Çevrimiçi değil, kayıt değil: seninle aynı simülasyonda koşan, kendi tepki süresi, nişanı ve sinirleri olan bir tırmanıcı. Seni biraz korkutanı seç.</p>
+      <div class="cards three four">
+        <article class="card tier rookie">
+          <h3>ÇAYLAK</h3>
+          <p>Yavaş ve sallantılı, ara sıra kayar. Duvarı öğrenirken iyi arkadaş.</p>
+          <dl><dt>Tepeye çıkış</dt><dd>≈ 14 sn</dd></dl>
+        </article>
+        <article class="card tier pro">
+          <h3>PRO</h3>
+          <p>Sağlam eller, az hata, arada bir tutamak atlar.</p>
+          <dl><dt>Tepeye çıkış</dt><dd>≈ 9 sn</dd></dl>
+        </article>
+        <article class="card tier legend">
+          <h3>EFSANE</h3>
+          <p>Atlayabildiği her tutamağı atlar, neredeyse hiç duraksamaz. Dünya rekoruna yakın.</p>
+          <dl><dt>Tepeye çıkış</dt><dd>≈ 6 sn</dd></dl>
+        </article>
+        <article class="card tier ghost">
+          <h3>HAYALET</h3>
+          <p>Kendi en iyi turun, fırlatma fırlatma. Kendini geç.</p>
+          <dl><dt>Tepeye çıkış</dt><dd>rekorun</dd></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="boosts">
+    <div class="wrap">
+      <h2 class="big">DAHA HIZLI.</h2>
+      <ul class="boosts">
+        <li><b>FLOW</b><span>Üst üste dört PERFECT: altı saniye geniş yakalama, hızlı fırlatma ve pompa yok.</span></li>
+        <li><b>DYNO</b><span>Tam çekişi yarım saniye tut, bant kırmızı yanar: biraz pompaya karşılık daha uzun sıçrayış.</span></li>
+        <li><b>DOKUNARAK FIRLAT</b><span>Bir tutamağa dokun, tırmanıcı ona nişan alır. Hızlı ve erişilebilir, ama PERFECT bu yolla daha zor.</span></li>
+        <li><b>TEBEŞİR VE ADRENALİN</b><span>Sonsuz'da: tebeşir torbası sonraki beş yakalamayı genişletir, quickdraw bir düşüş daha hak verir, adrenalin pompa kırmızıyken zamanı bir kez yavaşlatır.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="just">
+    <div class="wrap">
+      <h2 class="big">SADECE TIRMANIŞ.</h2>
+      <ul class="nope">
+        <li><s>Reklam</s></li>
+        <li><s>Uygulama içi satın alma</s></li>
+        <li><s>Hesap</s></li>
+        <li><s>Takip</s></li>
+      </ul>
+      <p class="sub">Her şey iPhone'unda çalışır. Rekorlar ve rotalar cihazda kalır. Game Center sıralaması isteğe bağlıdır ve sen açana kadar kapalıdır. Satın alınacak hiçbir şey yok.</p>
+    </div>
+  </section>
+
+  <section class="band alt" id="support">
+    <div class="wrap">
+      <h2 class="big">YARDIM MI LAZIM?</h2>
+      <p class="sub"><a href="mailto:selahattincincin@gmail.com">selahattincincin@gmail.com</a> adresine yaz; genellikle birkaç gün içinde kişisel yanıt alırsın. iPhone modelini ve iOS sürümünü ekle.</p>
+      <details>
+        <summary>Tırmanıcı fırlamıyor.</summary>
+        <p>Yeterince uzağa çek: çok kısa sürüklemeler dokunuş sayılır. Dokunuşla fırlatmak istiyorsan Ayarlar'da <strong>Tutamağa dokunarak fırlat</strong>'ı aç.</p>
+      </details>
+      <details>
+        <summary>Yanlış başlangıç nedir?</summary>
+        <p>Sürat duvarında BAŞLA bip'inden önce fırlatmak. Tırmanıcı bir saniye donar; gerçek sürat tırmanıcısının ceza alması gibi.</p>
+      </details>
+      <details>
+        <summary>Rekorlarım nerede tutuluyor?</summary>
+        <p>Yalnızca iPhone'unda. Hesap yok; rekorlar başka cihaza taşınmaz, uygulamayı silmek rekorları da siler. Bkz. <a href="privacy.html">gizlilik politikası</a>.</p>
+      </details>
+      <details>
+        <summary>Hangi cihazlar?</summary>
+        <p>iOS 18 ve üstü her iPhone ve iPad. Oyun dikey ve tek parmak için tasarlandı.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="band cta-band">
+    <div class="wrap">
+      <h2 class="big">BİR TUTAMAK YAKALA.</h2>
+      <p class="sub">BoulderFling App Store için geliştiriliyor. O zamana kadar yukarıdaki duvar açık.</p>
+      <a class="btn primary" href="#play">Tarayıcıda dene</a>
+    </div>
+  </section>
+</main>
+
+<script src="../demo.js" data-you="SEN" data-bot="BOT" data-win="{time} saniyede tepeye çıktın. Bot hâlâ tırmanıyor." data-lose="Bot {time} saniyede tepeye çıktı. Bir daha?" data-fall="Ooo! Son tutamağa döndün." data-hint="Aşağı çekip bırak. Sıradaki tutamağı yakala." data-go="BAŞLA! Fırlat!"></script>
+<footer>
+  <div class="wrap foot">
+    <span class="logo-sm">BOULDERFLING</span>
+    <span>İstanbul'da yapılmış bağımsız bir oyun</span>
+    <a href="mailto:selahattincincin@gmail.com">selahattincincin@gmail.com</a>
+    <a href="../tr/index.html#support">Destek</a>
+    <a href="../tr/privacy.html">Gizlilik</a>
+    <a href="../" hreflang="en">English</a>
+  </div>
+</footer>
+</body>
+</html>
