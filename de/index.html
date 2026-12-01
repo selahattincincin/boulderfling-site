@@ -1,0 +1,302 @@
+<!doctype html>
+<!-- scripts/build_site.py ile üretilir: yapı site/templates, metinler site/locales. Elle düzenleme. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoulderFling — Fling. Catch. Top out.</title>
+<meta name="description" content="BoulderFling ist ein kostenloses Ein-Daumen-Kletterspiel für iPhone und iPad: Schleudere eine Kletterin von Griff zu Griff und sei vor dem Pacer am Buzzer. Keine Werbung, keine Konten, kein Tracking.">
+<meta name="theme-color" content="#0c173c">
+<meta name="apple-itunes-app" content="app-id=6831315397">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://selahattincincin.github.io/boulderfling-site/">
+<link rel="alternate" hreflang="de" href="https://selahattincincin.github.io/boulderfling-site/de/">
+<link rel="alternate" hreflang="es" href="https://selahattincincin.github.io/boulderfling-site/es/">
+<link rel="alternate" hreflang="fr" href="https://selahattincincin.github.io/boulderfling-site/fr/">
+<link rel="alternate" hreflang="tr" href="https://selahattincincin.github.io/boulderfling-site/tr/">
+<link rel="alternate" hreflang="x-default" href="https://selahattincincin.github.io/boulderfling-site/">
+</head>
+<body>
+<nav class="topnav">
+  <a class="navbrand" href="../de/index.html">BOULDERFLING</a>
+  <div class="navlinks">
+    <a href="../de/index.html#play">Spielen</a>
+    <a href="../de/index.html#modes">Modi</a>
+    <a href="../de/index.html#support">Support</a>
+    <a href="../de/privacy.html">Datenschutz</a>
+  </div>
+  <div class="langs">
+    <a href="../" hreflang="en">English</a>
+    <a href="../es/" hreflang="es">Español</a>
+    <a href="../fr/" hreflang="fr">Français</a>
+    <a href="../tr/" hreflang="tr">Türkçe</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="splat s1"></div><div class="splat s2"></div><div class="splat s3"></div><div class="splat s4"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="logo"><span>BOULDER</span><span class="logo-b">FLING</span></h1>
+      <p class="tagline">Fling. Catch. Top out.</p>
+      <p class="lead">Eine süße, entschlossene Kletterin. Eine 15-m-Speedwand. Ein Pacer auf der Nachbarbahn, der <strong>nicht wartet</strong>. Zurückziehen, loslassen und PERFECT-Fänge zu FLOW verketten.</p>
+      <div class="cta">
+        <a class="btn primary" href="#play">Im Browser ausprobieren</a>
+        <a class="btn ghost" href="#modes">Modi ansehen</a>
+      </div>
+      <p class="store">
+        <a class="appstore" href="https://apps.apple.com/app/id6831315397"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/de-de" alt="Laden im App Store" width="162" height="54"></a>
+        <span class="store-note">Gratis im App Store · iPhone &amp; iPad · iOS 18 oder neuer</span>
+      </p>
+      <ul class="chips">
+        <li>iPhone &amp; iPad</li>
+        <li>Ein Daumen</li>
+        <li>Offline</li>
+        <li>Gratis spielbar</li>
+        <li>Keine Werbung</li>
+        <li>5 Sprachen</li>
+      </ul>
+    </div>
+    <div class="hero-wall" aria-hidden="true">
+      <div class="wall">
+        <div class="lane">
+          <i class="h jug" style="left:28%;bottom:8%"></i><i class="h pinch" style="left:62%;bottom:20%"></i>
+          <i class="h crimp" style="left:30%;bottom:33%"></i><i class="h jug" style="left:66%;bottom:46%"></i>
+          <i class="h sloper" style="left:34%;bottom:59%"></i><i class="h pinch" style="left:60%;bottom:72%"></i>
+          <i class="h volume" style="left:40%;bottom:84%"></i><i class="buzzer" style="left:50%;bottom:95%"></i>
+          <div class="climber you"><i class="head"></i><i class="body"></i></div>
+        </div>
+        <div class="lane">
+          <i class="h jug" style="left:28%;bottom:8%"></i><i class="h pinch" style="left:62%;bottom:20%"></i>
+          <i class="h crimp" style="left:30%;bottom:33%"></i><i class="h jug" style="left:66%;bottom:46%"></i>
+          <i class="h sloper" style="left:34%;bottom:59%"></i><i class="h pinch" style="left:60%;bottom:72%"></i>
+          <i class="h volume" style="left:40%;bottom:84%"></i><i class="buzzer" style="left:50%;bottom:95%"></i>
+          <div class="climber bot"><i class="head"></i><i class="body"></i></div>
+        </div>
+      </div>
+      <div class="pad"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="play">
+    <div class="wrap">
+      <h2 class="big">HIER AUSPROBIEREN.</h2>
+      <p class="sub">Die echte Mechanik im Kleinen. Zieh irgendwo an der Wand zurück und lass los, um zu springen. Sei vor dem Bot am Buzzer.</p>
+      <div class="demo">
+        <canvas id="demo" width="360" height="520" aria-label="Mini-BoulderFling: Ziehen, um die Kletterin die Wand hochzuschleudern"></canvas>
+        <div class="demo-side">
+          <div class="score"><span class="who you">DU</span><div class="bar"><i id="barYou"></i></div></div>
+          <div class="score"><span class="who bot">BOT</span><div class="bar"><i id="barBot"></i></div></div>
+          <div class="clock" id="clock">0.00</div>
+          <p class="demo-hint" id="demoMsg">Nach unten ziehen und loslassen. Fang den nächsten Griff.</p>
+          <button class="btn primary" id="demoStart" type="button">Start</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="moves">
+    <div class="wrap">
+      <h2 class="big">FLING. CATCH. TOP OUT.</h2>
+      <div class="cards three">
+        <article class="card">
+          <div class="glyph fling"></div>
+          <h3>SPRINGEN</h3>
+          <p>Zieh im Hängen den Finger irgendwo auf dem Bildschirm zurück. Die Kletterin geht in die Hocke, die gepunktete Flugbahn erscheint. Loslassen, und sie <strong>springt in die Gegenrichtung</strong>. Längerer Zug, größerer Sprung.</p>
+        </article>
+        <article class="card">
+          <div class="glyph catch"></div>
+          <h3>FANGEN</h3>
+          <p>Flieg durch einen Griff und du packst ihn. Genau die Mitte ist <strong>PERFECT</strong>, nah dran ist GOOD, der Rand ist SLOPPY und kostet Pump. Vier PERFECTs in Folge zünden <strong>FLOW</strong>.</p>
+        </article>
+        <article class="card">
+          <div class="glyph top"></div>
+          <h3>TOP</h3>
+          <p>Schlag oben auf den Buzzer. An der Speedwand stoppt die Uhr; im Boulder gibt es Sterne fürs Toppen, Nicht-Stürzen und Par-Schlagen. Dann: <strong>noch ein Versuch</strong>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="holds">
+    <div class="wrap">
+      <h2 class="big">DIE FARBE VERRÄT DEN GRIFF.</h2>
+      <p class="sub">An kleinen Griffen hängen kostet Unterarm-Pump, an großen erholst du dich. Jeder Sprung kostet etwas. Voller Pump heißt: Die Hand öffnet sich.</p>
+      <div class="holds">
+        <div class="hold-card"><i class="h jug"></i><b>Henkel</b><span>Groß, freundlich, zum Ausruhen</span></div>
+        <div class="hold-card"><i class="h pinch"></i><b>Zange</b><span>Ehrlich. Leichter Pump</span></div>
+        <div class="hold-card"><i class="h crimp"></i><b>Leiste</b><span>Winzig. Macht schnell müde</span></div>
+        <div class="hold-card"><i class="h sloper"></i><b>Sloper</b><span>Hält nur bei PERFECT</span></div>
+        <div class="hold-card"><i class="h volume"></i><b>Volumen</b><span>Riesig und erholsam</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="modes">
+    <div class="wrap">
+      <h2 class="big">SECHS WEGE NACH OBEN.</h2>
+      <ol class="modes">
+        <li class="mode">
+          <span class="num">01</span>
+          <div><h3>SPEEDWAND </h3><p>Die Standardroute über 15 m, inspiriert vom Wettkampf-Speedklettern. Drei Pieptöne, dann LOS; wer vor dem Piepton springt, begeht einen <strong>Fehlstart</strong>. Ein Pacer klettert auf der Nachbarbahn: Neuling, Profi, Legende oder der <strong>Geist</strong> deines besten Laufs. Zwischenzeiten bei 5 und 10 m, Medaillen von Bronze bis Gold.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">02</span>
+          <div><h3>BOULDER </h3><p>Kurze, intensive Probleme von V0 bis V10: elf von Hand geschraubte Signature-Probleme plus generierte. Wenige Griffe, eine Par-Zeit und drei Versuche. Brüchige Griffe brechen hinter dir, Eis hält nur bei PERFECT, Chalkbags weiten deine nächsten Fänge. Toppen, sauber toppen, schnell toppen: drei Sterne.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">03</span>
+          <div><h3>ENDLOS-AUFSTIEG </h3><p>Eine Wand, die nie endet und sich nie wiederholt. Die Griffe schrumpfen, die Abstände wachsen, Windböen lenken deine Sprünge ab, aus der Halle werden Fels, Eis und Nacht. Expressen hängen dich für einen weiteren Sturz ein; Adrenalin verlangsamt die Zeit, wenn der Pump-Balken rot ist. Punkte sind Höhe mal Combo. Mit Summit Pass startest du in jeder bereits erreichten Zone.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">04</span>
+          <div><h3>TAGESROUTE </h3><p>Jeden Tag ein generiertes Problem, für alle gleich, montags V2 bis V8 am Wochenende. Halte die Serie am Leben. Mit Summit Pass spielst du auch die Routen der letzten 7 Tage.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">05</span>
+          <div><h3>2 SPIELER, 1 HANDY </h3><p>Linker Daumen, rechter Daumen, zwei Bahnen, ein Buzzer. Nichts einzurichten.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">06</span>
+          <div><h3>ROUTENBAU </h3><p>Tippe Griffe an die Wand, zieh sie herum, wähle den Typ, teste die Route und schick sie über das Teilen-Menü an eine Freundin oder einen Freund. Die Nachricht kopieren, im Tab Routenbau auf Einfügen tippen.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="rival">
+    <div class="wrap">
+      <h2 class="big">DER PACER NEBENAN.</h2>
+      <p class="sub">Nicht online, keine Aufzeichnung: ein Kletterer, der in derselben Simulation läuft wie du, mit eigener Reaktionszeit, eigenem Zielvermögen und eigenen Nerven. Such dir den aus, der dir ein bisschen Angst macht.</p>
+      <div class="cards three four">
+        <article class="card tier rookie">
+          <h3>NEULING</h3>
+          <p>Langsam und wackelig, rutscht ab und zu ab. Gute Gesellschaft, solange du die Wand kennenlernst.</p>
+          <dl><dt>Top in</dt><dd>≈ 14 s</dd></dl>
+        </article>
+        <article class="card tier pro">
+          <h3>PROFI</h3>
+          <p>Ruhige Hände, wenige Fehler, ab und zu ein ausgelassener Griff.</p>
+          <dl><dt>Top in</dt><dd>≈ 9 s</dd></dl>
+        </article>
+        <article class="card tier legend">
+          <h3>LEGENDE</h3>
+          <p>Lässt Griffe aus, wann immer es geht, und zögert kaum. Nah am Weltrekord.</p>
+          <dl><dt>Top in</dt><dd>≈ 6 s</dd></dl>
+        </article>
+        <article class="card tier ghost">
+          <h3>GEIST</h3>
+          <p>Dein eigener bester Lauf, Sprung für Sprung. Schlag dich selbst.</p>
+          <dl><dt>Top in</dt><dd>dein Rekord</dd></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="boosts">
+    <div class="wrap">
+      <h2 class="big">SCHNELLER WERDEN.</h2>
+      <ul class="boosts">
+        <li><b>FLOW</b><span>Vier PERFECT-Fänge in Folge: sechs Sekunden größere Fangzonen, schnellere Sprünge und kein Pump.</span></li>
+        <li><b>DYNO</b><span>Halte den vollen Zug eine halbe Sekunde und das Band leuchtet rot: ein weiterer Sprung für etwas Pump.</span></li>
+        <li><b>ANTIPPEN ZUM SPRINGEN</b><span>Tipp einen Griff an und die Kletterin zielt darauf. Schnell und barrierearm, aber PERFECT ist so schwerer.</span></li>
+        <li><b>CHALK &amp; ADRENALIN</b><span>Im Endlos-Modus: Chalkbags weiten deine nächsten fünf Fänge, eine Expresse hängt dich für einen weiteren Sturz ein, und Adrenalin verlangsamt einmal die Zeit, wenn der Pump-Balken rot ist.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="pass">
+    <div class="wrap">
+      <h2 class="big">SUMMIT PASS.</h2>
+      <p class="sub">Ein optionaler Einmalkauf. Er bringt Looks und Extras; nichts davon lässt dich schneller klettern.</p>
+      <ul class="boosts">
+        <li><b>KLETTERSTUDIO</b><span>Alle Farben, Frisuren, Extras und Siegerposen, dazu Zielspuren und Fangwolken: Sterne, Herzen, Diamanten, Konfetti, Funkeln.</span></li>
+        <li><b>WANDTHEMEN</b><span>Granit, Sandstein und Neonnacht für Speed, Boulder, Täglich und 2 Spieler.</span></li>
+        <li><b>CRAG PACK</b><span>20 von Hand geschraubte Probleme und alle Bouldergrade von Anfang an offen.</span></li>
+        <li><b>TAGESARCHIV</b><span>Einen Tag verpasst? Spiel die Tagesrouten der letzten 7 Tage.</span></li>
+        <li><b>ZONENSTART</b><span>Starte Endlos in Fels (30 m), Eis (60 m) oder Nacht (90 m), sobald du diese Höhe erreicht hast.</span></li>
+        <li><b>ROUTEN &amp; GEISTER</b><span>Speichere jede Route, die du baust (gratis: 3), und tritt auf jeder Gegnerstufe gegen den Geist deines besten Laufs an.</span></li>
+      </ul>
+      <p class="sub pass-note">Einmalige Zahlung über den App Store, mit der Familie teilbar. Kein Abo.</p>
+    </div>
+  </section>
+
+  <section class="band alt" id="just">
+    <div class="wrap">
+      <h2 class="big">EINFACH KLETTERN.</h2>
+      <ul class="nope">
+        <li><s>Werbung</s></li>
+        <li><s>Konten</s></li>
+        <li><s>Tracking</s></li>
+        <li><s>Pay-to-win</s></li>
+      </ul>
+      <p class="sub">Alles, was dich klettern lässt, ist gratis. Der einzige Kauf, Summit Pass, ist eine einmalige Freischaltung für Outfits, Wandthemen, das Crag Pack, das Tagesarchiv, Zonenstarts, unbegrenzte Editor-Routen und einen Geist pro Gegnerstufe. Die Game-Center-Bestenliste ist optional und aus, bis du sie einschaltest.</p>
+    </div>
+  </section>
+
+  <section class="band" id="support">
+    <div class="wrap">
+      <h2 class="big">HILFE GEFRAGT?</h2>
+      <p class="sub">Schreib an <a href="mailto:selahattincincin@gmail.com">selahattincincin@gmail.com</a> und du bekommst eine persönliche Antwort, meist innerhalb weniger Tage. Bitte gib dein iPhone-Modell und deine iOS-Version an.</p>
+      <details>
+        <summary>Die Kletterin springt nicht.</summary>
+        <p>Zieh weit genug: sehr kurze Züge zählen als Tippen. Wenn Tippen springen soll, schalte in den Einstellungen <strong>Griff antippen zum Springen</strong> ein.</p>
+      </details>
+      <details>
+        <summary>Was ist ein Fehlstart?</summary>
+        <p>An der Speedwand: springen, bevor der LOS-Piepton ertönt. Die Kletterin friert eine Sekunde ein, so wie echte Speedkletterer bestraft werden.</p>
+      </details>
+      <details>
+        <summary>Wo werden meine Rekorde gespeichert?</summary>
+        <p>Nur auf deinem iPhone. Es gibt kein Konto, also wandern Rekorde nicht auf ein anderes Gerät, und das Löschen der App löscht sie. Siehe die <a href="privacy.html">Datenschutzerklärung</a>.</p>
+      </details>
+      <details>
+        <summary>Welche Geräte?</summary>
+        <p>Jedes iPhone und iPad mit iOS 18 oder neuer. Das Spiel ist für Hochformat und einen Daumen gemacht.</p>
+      </details>
+      <details>
+        <summary>Was enthält Summit Pass und brauche ich ihn?</summary>
+        <p>Nein. Speedwand, Boulder, Endlos, Täglich, 2 Spieler und der Editor sind gratis. Summit Pass ist ein Einmalkauf mit dem kompletten Kletterstudio, Wandthemen, dem 20-Probleme-Crag-Pack mit allen offenen Bouldergraden, den Tagesrouten der letzten 7 Tage, Endlos-Zonenstarts, unbegrenzt gespeicherten Routen und einem Geist für jede Gegnerstufe. Nichts davon ändert, wie schnell du kletterst. Auf einem neuen Gerät stellst du ihn in den Einstellungen wieder her.</p>
+      </details>
+      <details>
+        <summary>Wie teile ich eine Route?</summary>
+        <p>Öffne den Tab Routenbau und tippe neben deiner Route auf Teilen (oder im Editor). Die Nachricht enthält den Routencode. Der andere Spieler kopiert die Nachricht, öffnet BoulderFling, geht in den Tab Routenbau und tippt auf <strong>Route einfügen</strong>.</p>
+      </details>
+      <details>
+        <summary>Welche Sprachen?</summary>
+        <p>Englisch, Türkisch, Deutsch, Spanisch und Französisch, auch die Ansagerstimme. Das Spiel folgt der Sprache deines iPhones.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="band alt cta-band">
+    <div class="wrap">
+      <h2 class="big">PACK EINEN GRIFF.</h2>
+      <p class="sub">BoulderFling ist gratis im App Store. Oder probier zuerst die Wand oben aus.</p>
+      <p class="store center">
+        <a class="appstore" href="https://apps.apple.com/app/id6831315397"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/de-de" alt="Laden im App Store" width="162" height="54"></a>
+      </p>
+      <a class="btn ghost" href="#play">Im Browser ausprobieren</a>
+    </div>
+  </section>
+</main>
+
+<script src="../demo.js" data-you="DU" data-bot="BOT" data-win="Du bist in {time} s oben. Der Bot klettert noch." data-lose="Der Bot war in {time} s oben. Noch ein Versuch?" data-fall="Hoppla! Zurück am letzten Griff." data-hint="Nach unten ziehen und loslassen. Fang den nächsten Griff." data-go="LOS! Spring!"></script>
+<footer>
+  <div class="wrap foot">
+    <span class="logo-sm">BOULDERFLING</span>
+    <span>Ein Indie-Spiel aus Istanbul</span>
+    <a href="mailto:selahattincincin@gmail.com">selahattincincin@gmail.com</a>
+    <a href="../de/index.html#support">Support</a>
+    <a href="../de/privacy.html">Datenschutz</a>
+    <a href="../" hreflang="en">English</a>
+    <a href="../es/" hreflang="es">Español</a>
+    <a href="../fr/" hreflang="fr">Français</a>
+    <a href="../tr/" hreflang="tr">Türkçe</a>
+  </div>
+</footer>
+</body>
+</html>

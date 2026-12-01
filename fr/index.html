@@ -1,0 +1,302 @@
+<!doctype html>
+<!-- scripts/build_site.py ile üretilir: yapı site/templates, metinler site/locales. Elle düzenleme. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoulderFling — Lance. Attrape. Sors la voie.</title>
+<meta name="description" content="BoulderFling est un jeu d’escalade gratuit à un pouce pour iPhone et iPad : lance un grimpeur de prise en prise et frappe le buzzer avant ton rival. Sans pub, sans compte, sans suivi.">
+<meta name="theme-color" content="#0c173c">
+<meta name="apple-itunes-app" content="app-id=6831315397">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://selahattincincin.github.io/boulderfling-site/">
+<link rel="alternate" hreflang="de" href="https://selahattincincin.github.io/boulderfling-site/de/">
+<link rel="alternate" hreflang="es" href="https://selahattincincin.github.io/boulderfling-site/es/">
+<link rel="alternate" hreflang="fr" href="https://selahattincincin.github.io/boulderfling-site/fr/">
+<link rel="alternate" hreflang="tr" href="https://selahattincincin.github.io/boulderfling-site/tr/">
+<link rel="alternate" hreflang="x-default" href="https://selahattincincin.github.io/boulderfling-site/">
+</head>
+<body>
+<nav class="topnav">
+  <a class="navbrand" href="../fr/index.html">BOULDERFLING</a>
+  <div class="navlinks">
+    <a href="../fr/index.html#play">Jouer</a>
+    <a href="../fr/index.html#modes">Modes</a>
+    <a href="../fr/index.html#support">Aide</a>
+    <a href="../fr/privacy.html">Confidentialité</a>
+  </div>
+  <div class="langs">
+    <a href="../" hreflang="en">English</a>
+    <a href="../de/" hreflang="de">Deutsch</a>
+    <a href="../es/" hreflang="es">Español</a>
+    <a href="../tr/" hreflang="tr">Türkçe</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="splat s1"></div><div class="splat s2"></div><div class="splat s3"></div><div class="splat s4"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="logo"><span>BOULDER</span><span class="logo-b">FLING</span></h1>
+      <p class="tagline">Lance. Attrape. Sors la voie.</p>
+      <p class="lead">Un grimpeur attachant et déterminé. Un mur de vitesse de 15 m. Un rival dans le couloir voisin qui <strong>n’attend pas</strong>. Tire en arrière, lâche et enchaîne les prises PERFECT jusqu’au FLOW.</p>
+      <div class="cta">
+        <a class="btn primary" href="#play">Essayer dans le navigateur</a>
+        <a class="btn ghost" href="#modes">Voir les modes</a>
+      </div>
+      <p class="store">
+        <a class="appstore" href="https://apps.apple.com/app/id6831315397"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/fr-fr" alt="Télécharger dans l’App Store" width="162" height="54"></a>
+        <span class="store-note">Gratuit sur l’App Store · iPhone et iPad · iOS 18 ou plus récent</span>
+      </p>
+      <ul class="chips">
+        <li>iPhone et iPad</li>
+        <li>Un pouce</li>
+        <li>Hors ligne</li>
+        <li>Gratuit</li>
+        <li>Sans pub</li>
+        <li>5 langues</li>
+      </ul>
+    </div>
+    <div class="hero-wall" aria-hidden="true">
+      <div class="wall">
+        <div class="lane">
+          <i class="h jug" style="left:28%;bottom:8%"></i><i class="h pinch" style="left:62%;bottom:20%"></i>
+          <i class="h crimp" style="left:30%;bottom:33%"></i><i class="h jug" style="left:66%;bottom:46%"></i>
+          <i class="h sloper" style="left:34%;bottom:59%"></i><i class="h pinch" style="left:60%;bottom:72%"></i>
+          <i class="h volume" style="left:40%;bottom:84%"></i><i class="buzzer" style="left:50%;bottom:95%"></i>
+          <div class="climber you"><i class="head"></i><i class="body"></i></div>
+        </div>
+        <div class="lane">
+          <i class="h jug" style="left:28%;bottom:8%"></i><i class="h pinch" style="left:62%;bottom:20%"></i>
+          <i class="h crimp" style="left:30%;bottom:33%"></i><i class="h jug" style="left:66%;bottom:46%"></i>
+          <i class="h sloper" style="left:34%;bottom:59%"></i><i class="h pinch" style="left:60%;bottom:72%"></i>
+          <i class="h volume" style="left:40%;bottom:84%"></i><i class="buzzer" style="left:50%;bottom:95%"></i>
+          <div class="climber bot"><i class="head"></i><i class="body"></i></div>
+        </div>
+      </div>
+      <div class="pad"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="play">
+    <div class="wrap">
+      <h2 class="big">ESSAIE ICI.</h2>
+      <p class="sub">La vraie mécanique en miniature. Tire en arrière n’importe où sur le mur et lâche pour sauter. Atteins le buzzer avant le bot.</p>
+      <div class="demo">
+        <canvas id="demo" width="360" height="520" aria-label="Mini BoulderFling : fais glisser pour lancer le grimpeur le long du mur"></canvas>
+        <div class="demo-side">
+          <div class="score"><span class="who you">TOI</span><div class="bar"><i id="barYou"></i></div></div>
+          <div class="score"><span class="who bot">BOT</span><div class="bar"><i id="barBot"></i></div></div>
+          <div class="clock" id="clock">0.00</div>
+          <p class="demo-hint" id="demoMsg">Tire vers le bas et lâche pour sauter. Attrape la prise suivante.</p>
+          <button class="btn primary" id="demoStart" type="button">Démarrer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="moves">
+    <div class="wrap">
+      <h2 class="big">LANCE. ATTRAPE. SORS LA VOIE.</h2>
+      <div class="cards three">
+        <article class="card">
+          <div class="glyph fling"></div>
+          <h3>JETER</h3>
+          <p>Suspendu à une prise, tire ton doigt en arrière n’importe où sur l’écran. Le grimpeur se ramasse, la trajectoire en pointillés apparaît. Lâche et il <strong>saute dans le sens opposé</strong>. Plus tu tires, plus il saute loin.</p>
+        </article>
+        <article class="card">
+          <div class="glyph catch"></div>
+          <h3>ATTRAPER</h3>
+          <p>Passe à travers une prise et tu la saisis. Le plein centre est <strong>PERFECT</strong>, tout près c’est GOOD, le bord est SLOPPY et coûte du pump. Quatre PERFECT d’affilée déclenchent le <strong>FLOW</strong>.</p>
+        </article>
+        <article class="card">
+          <div class="glyph top"></div>
+          <h3>SOMMET</h3>
+          <p>Frappe le buzzer tout en haut. Sur le mur de vitesse, le chrono s’arrête ; en bloc, tu gagnes des étoiles pour avoir sorti la voie, sans chute et sous le par. Puis : <strong>encore un essai</strong>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="holds">
+    <div class="wrap">
+      <h2 class="big">LA COULEUR DIT LA PRISE.</h2>
+      <p class="sub">Rester sur les petites prises fatigue les avant-bras, les grosses te font récupérer. Chaque jeté coûte un peu. Pump au maximum : ta main s’ouvre.</p>
+      <div class="holds">
+        <div class="hold-card"><i class="h jug"></i><b>Bac</b><span>Gros, accueillant, on y récupère</span></div>
+        <div class="hold-card"><i class="h pinch"></i><b>Pince</b><span>Honnête. Pump léger</span></div>
+        <div class="hold-card"><i class="h crimp"></i><b>Réglette</b><span>Minuscule. Fatigue vite</span></div>
+        <div class="hold-card"><i class="h sloper"></i><b>Plat</b><span>Ne tient qu’avec un PERFECT</span></div>
+        <div class="hold-card"><i class="h volume"></i><b>Volume</b><span>Énorme et reposant</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="modes">
+    <div class="wrap">
+      <h2 class="big">SIX FAÇONS DE GRIMPER.</h2>
+      <ol class="modes">
+        <li class="mode">
+          <span class="num">01</span>
+          <div><h3>MUR DE VITESSE </h3><p>La voie standard de 15 m, inspirée de l’escalade de vitesse en compétition. Trois bips, puis PARTEZ ; sauter avant le bip est un <strong>faux départ</strong>. Un adversaire grimpe dans le couloir voisin : Débutant, Pro, Légende ou le <strong>fantôme</strong> de ta meilleure course. Temps intermédiaires à 5 et 10 m, médailles du bronze à l’or.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">02</span>
+          <div><h3>BLOC </h3><p>Des blocs courts et intenses de V0 à V10 : onze blocs signature ouverts à la main, plus des blocs générés. Peu de prises, un temps par et trois essais. Les prises fragiles cassent derrière toi, la glace ne tient qu’avec un PERFECT, les sacs à magnésie élargissent tes prochaines saisies. Sors-le, sors-le sans chute, sors-le vite : trois étoiles.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">03</span>
+          <div><h3>ASCENSION INFINIE </h3><p>Un mur qui ne finit jamais et ne se répète jamais. Les prises rétrécissent, les écarts s’agrandissent, des rafales de vent poussent tes jetés, la salle devient rocher, glace puis nuit. Les dégaines te clippent pour une chute de plus ; l’adrénaline ralentit le temps quand la barre de pump est rouge. Le score, c’est la hauteur fois le combo. Avec Summit Pass, tu peux partir de n’importe quelle zone déjà atteinte.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">04</span>
+          <div><h3>VOIE DU JOUR </h3><p>Chaque jour un bloc généré, le même pour tout le monde, de V2 le lundi à V8 le week-end. Garde ta série en vie. Avec Summit Pass, tu peux aussi jouer les voies des 7 derniers jours.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">05</span>
+          <div><h3>2 JOUEURS, 1 TÉLÉPHONE </h3><p>Pouce gauche, pouce droit, deux couloirs, un buzzer. Rien à configurer.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">06</span>
+          <div><h3>OUVREUR DE VOIES </h3><p>Pose des prises sur le mur, déplace-les, choisis leur type, teste ta voie et envoie-la à un ami depuis le menu de partage. Il copie le message et touche Coller dans l’onglet Ouvreur.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="rival">
+    <div class="wrap">
+      <h2 class="big">LE RIVAL D’À CÔTÉ.</h2>
+      <p class="sub">Ni en ligne, ni un enregistrement : un grimpeur qui tourne dans la même simulation que toi, avec son temps de réaction, sa visée et ses nerfs. Choisis celui qui te fait un peu peur.</p>
+      <div class="cards three four">
+        <article class="card tier rookie">
+          <h3>DÉBUTANT</h3>
+          <p>Lent et hésitant, glisse de temps en temps. Bonne compagnie pour apprendre le mur.</p>
+          <dl><dt>Sommet en</dt><dd>≈ 14 s</dd></dl>
+        </article>
+        <article class="card tier pro">
+          <h3>PRO</h3>
+          <p>Mains sûres, peu d’erreurs, une prise sautée de temps en temps.</p>
+          <dl><dt>Sommet en</dt><dd>≈ 9 s</dd></dl>
+        </article>
+        <article class="card tier legend">
+          <h3>LÉGENDE</h3>
+          <p>Saute des prises dès qu’il le peut et hésite à peine. Proche du record du monde.</p>
+          <dl><dt>Sommet en</dt><dd>≈ 6 s</dd></dl>
+        </article>
+        <article class="card tier ghost">
+          <h3>FANTÔME</h3>
+          <p>Ta propre meilleure course, jeté après jeté. Bats-toi toi-même.</p>
+          <dl><dt>Sommet en</dt><dd>ton record</dd></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="boosts">
+    <div class="wrap">
+      <h2 class="big">VA PLUS VITE.</h2>
+      <ul class="boosts">
+        <li><b>FLOW</b><span>Quatre prises PERFECT d’affilée : six secondes de zones de saisie plus grandes, de jetés plus rapides et sans pump.</span></li>
+        <li><b>DYNO</b><span>Garde la traction maximale une demi-seconde et la bande devient rouge : un saut plus long pour un peu de pump.</span></li>
+        <li><b>TOUCHER POUR SAUTER</b><span>Touche une prise et le grimpeur la vise. Rapide et accessible, mais le PERFECT est plus difficile ainsi.</span></li>
+        <li><b>MAGNÉSIE ET ADRÉNALINE</b><span>En Infini : les sacs à magnésie élargissent tes cinq prochaines saisies, une dégaine te clippe pour une chute de plus et l’adrénaline ralentit le temps une fois quand la barre de pump est rouge.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="pass">
+    <div class="wrap">
+      <h2 class="big">SUMMIT PASS.</h2>
+      <p class="sub">Un achat unique et facultatif. Il ajoute des looks et des bonus ; rien ne te fait grimper plus vite.</p>
+      <ul class="boosts">
+        <li><b>STUDIO DU GRIMPEUR</b><span>Toutes les couleurs, coiffures, accessoires et poses de victoire, plus des traînées de visée et des nuages de saisie : étoiles, cœurs, diamants, confettis, étincelles.</span></li>
+        <li><b>THÈMES DE MUR</b><span>Granit, grès et nuit néon pour Vitesse, Bloc, Du jour et 2 joueurs.</span></li>
+        <li><b>CRAG PACK</b><span>20 blocs ouverts à la main et tous les niveaux de bloc ouverts dès le départ.</span></li>
+        <li><b>ARCHIVES DU JOUR</b><span>Un jour manqué ? Joue les voies des 7 derniers jours.</span></li>
+        <li><b>DÉPART PAR ZONE</b><span>Lance Infini depuis Rocher (30 m), Glace (60 m) ou Nuit (90 m) une fois cette hauteur atteinte.</span></li>
+        <li><b>VOIES ET FANTÔMES</b><span>Garde toutes les voies que tu crées (gratuit : 3) et défie le fantôme de ta meilleure course à chaque niveau de rival.</span></li>
+      </ul>
+      <p class="sub pass-note">Paiement unique via l’App Store, partageable avec ta famille. Sans abonnement.</p>
+    </div>
+  </section>
+
+  <section class="band alt" id="just">
+    <div class="wrap">
+      <h2 class="big">JUSTE GRIMPER.</h2>
+      <ul class="nope">
+        <li><s>Pub</s></li>
+        <li><s>Comptes</s></li>
+        <li><s>Suivi</s></li>
+        <li><s>Pay-to-win</s></li>
+      </ul>
+      <p class="sub">Tout ce qui te fait grimper est gratuit. L’unique achat, Summit Pass, est un déblocage unique pour les tenues, les thèmes de mur, le Crag Pack, les archives du jour, le départ par zone, les voies illimitées dans l’éditeur et un fantôme par niveau de rival. Le classement Game Center est facultatif et désactivé tant que tu ne l’actives pas.</p>
+    </div>
+  </section>
+
+  <section class="band" id="support">
+    <div class="wrap">
+      <h2 class="big">UN COUP DE MAIN ?</h2>
+      <p class="sub">Écris à <a href="mailto:selahattincincin@gmail.com">selahattincincin@gmail.com</a> et tu recevras une réponse personnelle, en général sous quelques jours. Indique le modèle de ton iPhone et ta version d’iOS.</p>
+      <details>
+        <summary>Le grimpeur ne saute pas.</summary>
+        <p>Tire assez loin : les glissements très courts comptent comme des touchers. Pour que les touchers fassent sauter, active <strong>Toucher une prise pour sauter</strong> dans les Réglages.</p>
+      </details>
+      <details>
+        <summary>Qu’est-ce qu’un faux départ ?</summary>
+        <p>Sur le mur de vitesse, sauter avant le bip de PARTEZ. Le grimpeur se fige une seconde, comme un vrai grimpeur de vitesse est pénalisé.</p>
+      </details>
+      <details>
+        <summary>Où sont stockés mes records ?</summary>
+        <p>Uniquement sur ton iPhone. Il n’y a pas de compte : les records ne passent pas sur un autre appareil et supprimer l’app les supprime. Voir la <a href="privacy.html">politique de confidentialité</a>.</p>
+      </details>
+      <details>
+        <summary>Quels appareils ?</summary>
+        <p>Tout iPhone ou iPad sous iOS 18 ou plus récent. Le jeu est conçu pour le mode portrait et un seul pouce.</p>
+      </details>
+      <details>
+        <summary>Que contient Summit Pass et en ai-je besoin ?</summary>
+        <p>Non. Mur de vitesse, bloc, Infini, Du jour, 2 joueurs et l’éditeur sont gratuits. Summit Pass est un achat unique qui ajoute le Studio du grimpeur complet, des thèmes de mur, le Crag Pack de 20 blocs avec tous les niveaux ouverts, les voies des 7 derniers jours, le départ par zone dans Infini, des voies enregistrées illimitées et un fantôme pour chaque niveau de rival. Rien de tout cela ne change ta vitesse de grimpe. Restaure-le sur un nouvel appareil depuis les Réglages.</p>
+      </details>
+      <details>
+        <summary>Comment partager une voie ?</summary>
+        <p>Ouvre l’onglet Ouvreur et touche Partager à côté de ta voie (ou dans l’éditeur). Le message contient le code de la voie. L’autre joueur copie le message, ouvre BoulderFling, va dans l’onglet Ouvreur et touche <strong>Coller une voie</strong>.</p>
+      </details>
+      <details>
+        <summary>Quelles langues ?</summary>
+        <p>Anglais, turc, allemand, espagnol et français, y compris la voix du speaker. Le jeu suit la langue de ton iPhone.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="band alt cta-band">
+    <div class="wrap">
+      <h2 class="big">ATTRAPE UNE PRISE.</h2>
+      <p class="sub">BoulderFling est gratuit sur l’App Store. Ou essaie d’abord le mur ci-dessus.</p>
+      <p class="store center">
+        <a class="appstore" href="https://apps.apple.com/app/id6831315397"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/fr-fr" alt="Télécharger dans l’App Store" width="162" height="54"></a>
+      </p>
+      <a class="btn ghost" href="#play">Essayer dans le navigateur</a>
+    </div>
+  </section>
+</main>
+
+<script src="../demo.js" data-you="TOI" data-bot="BOT" data-win="Tu as atteint le sommet en {time} s. Le bot grimpe encore." data-lose="Le bot a atteint le sommet en {time} s. Un autre essai ?" data-fall="Oups ! De retour sur la dernière prise." data-hint="Tire vers le bas et lâche pour sauter. Attrape la prise suivante." data-go="PARTEZ ! Saute !"></script>
+<footer>
+  <div class="wrap foot">
+    <span class="logo-sm">BOULDERFLING</span>
+    <span>Un jeu indépendant fait à Istanbul</span>
+    <a href="mailto:selahattincincin@gmail.com">selahattincincin@gmail.com</a>
+    <a href="../fr/index.html#support">Aide</a>
+    <a href="../fr/privacy.html">Confidentialité</a>
+    <a href="../" hreflang="en">English</a>
+    <a href="../de/" hreflang="de">Deutsch</a>
+    <a href="../es/" hreflang="es">Español</a>
+    <a href="../tr/" hreflang="tr">Türkçe</a>
+  </div>
+</footer>
+</body>
+</html>

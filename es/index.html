@@ -1,0 +1,302 @@
+<!doctype html>
+<!-- scripts/build_site.py ile üretilir: yapı site/templates, metinler site/locales. Elle düzenleme. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoulderFling — Lanza. Agarra. Encadena.</title>
+<meta name="description" content="BoulderFling es un juego de escalada gratuito de un solo pulgar para iPhone y iPad: lanza a un escalador de presa en presa y llega al pulsador antes que el rival. Sin anuncios, sin cuentas, sin rastreo.">
+<meta name="theme-color" content="#0c173c">
+<meta name="apple-itunes-app" content="app-id=6831315397">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://selahattincincin.github.io/boulderfling-site/">
+<link rel="alternate" hreflang="de" href="https://selahattincincin.github.io/boulderfling-site/de/">
+<link rel="alternate" hreflang="es" href="https://selahattincincin.github.io/boulderfling-site/es/">
+<link rel="alternate" hreflang="fr" href="https://selahattincincin.github.io/boulderfling-site/fr/">
+<link rel="alternate" hreflang="tr" href="https://selahattincincin.github.io/boulderfling-site/tr/">
+<link rel="alternate" hreflang="x-default" href="https://selahattincincin.github.io/boulderfling-site/">
+</head>
+<body>
+<nav class="topnav">
+  <a class="navbrand" href="../es/index.html">BOULDERFLING</a>
+  <div class="navlinks">
+    <a href="../es/index.html#play">Jugar</a>
+    <a href="../es/index.html#modes">Modos</a>
+    <a href="../es/index.html#support">Ayuda</a>
+    <a href="../es/privacy.html">Privacidad</a>
+  </div>
+  <div class="langs">
+    <a href="../" hreflang="en">English</a>
+    <a href="../de/" hreflang="de">Deutsch</a>
+    <a href="../fr/" hreflang="fr">Français</a>
+    <a href="../tr/" hreflang="tr">Türkçe</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="splat s1"></div><div class="splat s2"></div><div class="splat s3"></div><div class="splat s4"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="logo"><span>BOULDER</span><span class="logo-b">FLING</span></h1>
+      <p class="tagline">Lanza. Agarra. Encadena.</p>
+      <p class="lead">Un escalador simpático y decidido. Un muro de velocidad de 15 m. Un rival en la calle de al lado que <strong>no espera</strong>. Tira hacia atrás, suelta y encadena agarres PERFECT hasta el FLOW.</p>
+      <div class="cta">
+        <a class="btn primary" href="#play">Pruébalo en el navegador</a>
+        <a class="btn ghost" href="#modes">Ver los modos</a>
+      </div>
+      <p class="store">
+        <a class="appstore" href="https://apps.apple.com/app/id6831315397"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/es-es" alt="Descárgalo en el App Store" width="162" height="54"></a>
+        <span class="store-note">Gratis en el App Store · iPhone y iPad · iOS 18 o posterior</span>
+      </p>
+      <ul class="chips">
+        <li>iPhone y iPad</li>
+        <li>Un pulgar</li>
+        <li>Sin conexión</li>
+        <li>Gratis</li>
+        <li>Sin anuncios</li>
+        <li>5 idiomas</li>
+      </ul>
+    </div>
+    <div class="hero-wall" aria-hidden="true">
+      <div class="wall">
+        <div class="lane">
+          <i class="h jug" style="left:28%;bottom:8%"></i><i class="h pinch" style="left:62%;bottom:20%"></i>
+          <i class="h crimp" style="left:30%;bottom:33%"></i><i class="h jug" style="left:66%;bottom:46%"></i>
+          <i class="h sloper" style="left:34%;bottom:59%"></i><i class="h pinch" style="left:60%;bottom:72%"></i>
+          <i class="h volume" style="left:40%;bottom:84%"></i><i class="buzzer" style="left:50%;bottom:95%"></i>
+          <div class="climber you"><i class="head"></i><i class="body"></i></div>
+        </div>
+        <div class="lane">
+          <i class="h jug" style="left:28%;bottom:8%"></i><i class="h pinch" style="left:62%;bottom:20%"></i>
+          <i class="h crimp" style="left:30%;bottom:33%"></i><i class="h jug" style="left:66%;bottom:46%"></i>
+          <i class="h sloper" style="left:34%;bottom:59%"></i><i class="h pinch" style="left:60%;bottom:72%"></i>
+          <i class="h volume" style="left:40%;bottom:84%"></i><i class="buzzer" style="left:50%;bottom:95%"></i>
+          <div class="climber bot"><i class="head"></i><i class="body"></i></div>
+        </div>
+      </div>
+      <div class="pad"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="play">
+    <div class="wrap">
+      <h2 class="big">PRUÉBALO AQUÍ.</h2>
+      <p class="sub">La mecánica real en miniatura. Tira hacia atrás desde cualquier punto del muro y suelta para lanzarte. Llega al pulsador antes que el bot.</p>
+      <div class="demo">
+        <canvas id="demo" width="360" height="520" aria-label="Mini BoulderFling: arrastra para lanzar al escalador por el muro"></canvas>
+        <div class="demo-side">
+          <div class="score"><span class="who you">TÚ</span><div class="bar"><i id="barYou"></i></div></div>
+          <div class="score"><span class="who bot">BOT</span><div class="bar"><i id="barBot"></i></div></div>
+          <div class="clock" id="clock">0.00</div>
+          <p class="demo-hint" id="demoMsg">Arrastra hacia abajo y suelta para lanzarte. Agarra la siguiente presa.</p>
+          <button class="btn primary" id="demoStart" type="button">Empezar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="moves">
+    <div class="wrap">
+      <h2 class="big">LANZA. AGARRA. ENCADENA.</h2>
+      <div class="cards three">
+        <article class="card">
+          <div class="glyph fling"></div>
+          <h3>LANZAR</h3>
+          <p>Colgado de una presa, tira del dedo hacia atrás en cualquier parte de la pantalla. El escalador se agacha y aparece la trayectoria punteada. Suelta y <strong>salta en sentido contrario</strong>. Más tirón, más salto.</p>
+        </article>
+        <article class="card">
+          <div class="glyph catch"></div>
+          <h3>AGARRAR</h3>
+          <p>Pasa por una presa y la agarras. El centro exacto es <strong>PERFECT</strong>, cerca es GOOD, el borde es SLOPPY y gasta pump. Cuatro PERFECT seguidos encienden el <strong>FLOW</strong>.</p>
+        </article>
+        <article class="card">
+          <div class="glyph top"></div>
+          <h3>CIMA</h3>
+          <p>Golpea el pulsador de arriba. En el muro de velocidad se para el reloj; en búlder ganas estrellas por encadenar, no caer y batir el par. Y después: <strong>un intento más</strong>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="holds">
+    <div class="wrap">
+      <h2 class="big">EL COLOR TE DICE LA PRESA.</h2>
+      <p class="sub">Colgar de las pequeñas cansa los antebrazos y en las grandes te recuperas. Cada lance gasta un poco. Con el pump al máximo, la mano se abre.</p>
+      <div class="holds">
+        <div class="hold-card"><i class="h jug"></i><b>Cazo</b><span>Grande, amable, descansa</span></div>
+        <div class="hold-card"><i class="h pinch"></i><b>Pinza</b><span>Honesta. Poco pump</span></div>
+        <div class="hold-card"><i class="h crimp"></i><b>Regleta</b><span>Diminuta. Cansa rápido</span></div>
+        <div class="hold-card"><i class="h sloper"></i><b>Romo</b><span>Solo aguanta un PERFECT</span></div>
+        <div class="hold-card"><i class="h volume"></i><b>Volumen</b><span>Enorme y descansado</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="modes">
+    <div class="wrap">
+      <h2 class="big">SEIS FORMAS DE SUBIR.</h2>
+      <ol class="modes">
+        <li class="mode">
+          <span class="num">01</span>
+          <div><h3>MURO DE VELOCIDAD </h3><p>La ruta estándar de 15 m, inspirada en la escalada de velocidad de competición. Tres pitidos y ¡YA!; si te lanzas antes del pitido es una <strong>salida falsa</strong>. Un rival escala en la calle de al lado: Novato, Pro, Leyenda o el <strong>fantasma</strong> de tu mejor intento. Parciales a 5 y 10 m, medallas de bronce a oro.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">02</span>
+          <div><h3>BÚLDER </h3><p>Problemas cortos e intensos de V0 a V10: once problemas de autor montados a mano y otros generados. Pocas presas, un tiempo par y tres intentos. Las presas frágiles se rompen a tu espalda, el hielo solo aguanta un PERFECT y las bolsas de magnesio amplían tus próximos agarres. Encadénalo, sin caídas y rápido: tres estrellas.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">03</span>
+          <div><h3>ASCENSO SIN FIN </h3><p>Un muro que nunca termina ni se repite. Las presas se encogen, los huecos crecen, las ráfagas de viento empujan tus lances y el rocódromo se vuelve roca, hielo y noche. Las cintas exprés te aseguran para una caída más; la adrenalina ralentiza el tiempo cuando la barra de pump está roja. La puntuación es altura por combo. Con Summit Pass puedes empezar en cualquier zona que ya hayas alcanzado.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">04</span>
+          <div><h3>RUTA DEL DÍA </h3><p>Cada día un problema generado, igual para todos, de V2 los lunes a V8 el fin de semana. Mantén viva la racha. Con Summit Pass también puedes jugar las rutas de los últimos 7 días.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">05</span>
+          <div><h3>2 JUGADORES, 1 MÓVIL </h3><p>Pulgar izquierdo, pulgar derecho, dos calles, un pulsador. Nada que configurar.</p></div>
+        </li>
+        <li class="mode">
+          <span class="num">06</span>
+          <div><h3>CREAR RUTAS </h3><p>Toca presas en el muro, arrástralas, elige el tipo, pruébalo y envíaselo a un amigo desde el menú de compartir. Copia el mensaje y toca Pegar en la pestaña Crear rutas.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="rival">
+    <div class="wrap">
+      <h2 class="big">EL RIVAL DE AL LADO.</h2>
+      <p class="sub">Ni en línea ni una grabación: un escalador que corre en la misma simulación que tú, con su propio tiempo de reacción, puntería y nervios. Elige el que te dé un poco de miedo.</p>
+      <div class="cards three four">
+        <article class="card tier rookie">
+          <h3>NOVATO</h3>
+          <p>Lento y tembloroso, resbala de vez en cuando. Buena compañía mientras aprendes el muro.</p>
+          <dl><dt>Cima en</dt><dd>≈ 14 s</dd></dl>
+        </article>
+        <article class="card tier pro">
+          <h3>PRO</h3>
+          <p>Manos firmes, pocos errores, alguna presa que se salta.</p>
+          <dl><dt>Cima en</dt><dd>≈ 9 s</dd></dl>
+        </article>
+        <article class="card tier legend">
+          <h3>LEYENDA</h3>
+          <p>Se salta presas siempre que puede y apenas duda. Cerca del récord mundial.</p>
+          <dl><dt>Cima en</dt><dd>≈ 6 s</dd></dl>
+        </article>
+        <article class="card tier ghost">
+          <h3>FANTASMA</h3>
+          <p>Tu propio mejor intento, lance a lance. Supérate.</p>
+          <dl><dt>Cima en</dt><dd>tu récord</dd></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="boosts">
+    <div class="wrap">
+      <h2 class="big">VA MÁS RÁPIDO.</h2>
+      <ul class="boosts">
+        <li><b>FLOW</b><span>Cuatro agarres PERFECT seguidos: seis segundos de zonas de agarre más grandes, lances más rápidos y sin pump.</span></li>
+        <li><b>DYNO</b><span>Mantén el tirón completo medio segundo y la banda se pone roja: un salto más largo a cambio de algo de pump.</span></li>
+        <li><b>TOCAR PARA LANZARSE</b><span>Toca una presa y el escalador apunta a ella. Rápido y accesible, pero así es más difícil lograr un PERFECT.</span></li>
+        <li><b>MAGNESIO Y ADRENALINA</b><span>En Sin fin: las bolsas de magnesio amplían tus próximos cinco agarres, una cinta exprés te asegura para una caída más y la adrenalina ralentiza el tiempo una vez cuando la barra de pump está roja.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="pass">
+    <div class="wrap">
+      <h2 class="big">SUMMIT PASS.</h2>
+      <p class="sub">Una compra opcional y única. Añade looks y extras; nada de esto te hace escalar más rápido.</p>
+      <ul class="boosts">
+        <li><b>ESTUDIO DEL ESCALADOR</b><span>Todos los colores, peinados, extras y poses de victoria, más estelas de puntería y nubes de agarre: estrellas, corazones, diamantes, confeti, destellos.</span></li>
+        <li><b>TEMAS DE MURO</b><span>Granito, arenisca y noche de neón para Velocidad, Búlder, Diaria y 2 jugadores.</span></li>
+        <li><b>CRAG PACK</b><span>20 problemas montados a mano y todos los grados de búlder abiertos desde el principio.</span></li>
+        <li><b>ARCHIVO DIARIO</b><span>¿Te perdiste un día? Juega las rutas diarias de los últimos 7 días.</span></li>
+        <li><b>EMPIEZA POR ZONA</b><span>Empieza Sin fin en Roca (30 m), Hielo (60 m) o Noche (90 m) cuando hayas alcanzado esa altura.</span></li>
+        <li><b>RUTAS Y FANTASMAS</b><span>Guarda todas las rutas que crees (gratis: 3) y compite contra el fantasma de tu mejor intento en cada nivel de rival.</span></li>
+      </ul>
+      <p class="sub pass-note">Pago único a través del App Store, compartible con tu familia. Sin suscripción.</p>
+    </div>
+  </section>
+
+  <section class="band alt" id="just">
+    <div class="wrap">
+      <h2 class="big">SOLO ESCALAR.</h2>
+      <ul class="nope">
+        <li><s>Anuncios</s></li>
+        <li><s>Cuentas</s></li>
+        <li><s>Rastreo</s></li>
+        <li><s>Pay-to-win</s></li>
+      </ul>
+      <p class="sub">Todo lo que te hace escalar es gratis. La única compra, Summit Pass, es un desbloqueo único de looks, temas de muro, el Crag Pack, el archivo diario, el inicio por zona, rutas ilimitadas en el editor y un fantasma por nivel de rival. La clasificación de Game Center es opcional y está desactivada hasta que la actives.</p>
+    </div>
+  </section>
+
+  <section class="band" id="support">
+    <div class="wrap">
+      <h2 class="big">¿NECESITAS AYUDA?</h2>
+      <p class="sub">Escribe a <a href="mailto:selahattincincin@gmail.com">selahattincincin@gmail.com</a> y recibirás una respuesta personal, normalmente en un par de días. Indica el modelo de tu iPhone y tu versión de iOS.</p>
+      <details>
+        <summary>El escalador no se lanza.</summary>
+        <p>Tira lo suficiente: los arrastres muy cortos cuentan como toques. Si quieres que los toques lancen, activa <strong>Tocar una presa para lanzarse</strong> en Ajustes.</p>
+      </details>
+      <details>
+        <summary>¿Qué es una salida falsa?</summary>
+        <p>En el muro de velocidad, lanzarte antes del pitido de ¡YA!. El escalador se queda parado un segundo, igual que se penaliza a un escalador de velocidad real.</p>
+      </details>
+      <details>
+        <summary>¿Dónde se guardan mis récords?</summary>
+        <p>Solo en tu iPhone. No hay cuenta, así que los récords no pasan a otro dispositivo y al borrar la app se borran. Consulta la <a href="privacy.html">política de privacidad</a>.</p>
+      </details>
+      <details>
+        <summary>¿Qué dispositivos?</summary>
+        <p>Cualquier iPhone o iPad con iOS 18 o posterior. El juego está pensado para vertical y un solo pulgar.</p>
+      </details>
+      <details>
+        <summary>¿Qué incluye Summit Pass y lo necesito?</summary>
+        <p>No. Muro de velocidad, búlder, Sin fin, Diaria, 2 jugadores y el editor son gratis. Summit Pass es una compra única que añade el Estudio del escalador completo, temas de muro, el Crag Pack de 20 problemas con todos los grados abiertos, las rutas diarias de los últimos 7 días, el inicio por zona en Sin fin, rutas guardadas ilimitadas y un fantasma por cada nivel de rival. Nada de esto cambia lo rápido que escalas. Restáuralo en un dispositivo nuevo desde Ajustes.</p>
+      </details>
+      <details>
+        <summary>¿Cómo comparto una ruta?</summary>
+        <p>Abre la pestaña Crear rutas y toca Compartir junto a tu ruta (o en el editor). El mensaje lleva el código de la ruta. El otro jugador copia el mensaje, abre BoulderFling, va a la pestaña Crear rutas y toca <strong>Pegar ruta</strong>.</p>
+      </details>
+      <details>
+        <summary>¿Qué idiomas?</summary>
+        <p>Inglés, turco, alemán, español y francés, también la voz del locutor. El juego sigue el idioma de tu iPhone.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="band alt cta-band">
+    <div class="wrap">
+      <h2 class="big">AGÁRRATE A UNA PRESA.</h2>
+      <p class="sub">BoulderFling es gratis en el App Store. O prueba antes el muro de arriba.</p>
+      <p class="store center">
+        <a class="appstore" href="https://apps.apple.com/app/id6831315397"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/es-es" alt="Descárgalo en el App Store" width="162" height="54"></a>
+      </p>
+      <a class="btn ghost" href="#play">Pruébalo en el navegador</a>
+    </div>
+  </section>
+</main>
+
+<script src="../demo.js" data-you="TÚ" data-bot="BOT" data-win="Has llegado arriba en {time} s. El bot sigue escalando." data-lose="El bot llegó arriba en {time} s. ¿Otro intento?" data-fall="¡Uy! De vuelta en la última presa." data-hint="Arrastra hacia abajo y suelta para lanzarte. Agarra la siguiente presa." data-go="¡YA! ¡Lánzate!"></script>
+<footer>
+  <div class="wrap foot">
+    <span class="logo-sm">BOULDERFLING</span>
+    <span>Un juego indie hecho en Estambul</span>
+    <a href="mailto:selahattincincin@gmail.com">selahattincincin@gmail.com</a>
+    <a href="../es/index.html#support">Ayuda</a>
+    <a href="../es/privacy.html">Privacidad</a>
+    <a href="../" hreflang="en">English</a>
+    <a href="../de/" hreflang="de">Deutsch</a>
+    <a href="../fr/" hreflang="fr">Français</a>
+    <a href="../tr/" hreflang="tr">Türkçe</a>
+  </div>
+</footer>
+</body>
+</html>
