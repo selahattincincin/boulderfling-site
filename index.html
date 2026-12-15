@@ -8,6 +8,14 @@
 <meta name="description" content="BoulderFling is a free one-thumb climbing game for iPhone and iPad: slingshot a climber from hold to hold and beat the pacer to the buzzer. No ads, no accounts, nothing tracked.">
 <meta name="theme-color" content="#0c173c">
 <meta name="apple-itunes-app" content="app-id=6831315397">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BoulderFling — Fling. Catch. Top out.">
+<meta property="og:description" content="BoulderFling is a free one-thumb climbing game for iPhone and iPad: slingshot a climber from hold to hold and beat the pacer to the buzzer. No ads, no accounts, nothing tracked.">
+<meta property="og:image" content="https://selahattincincin.github.io/boulderfling-site/img/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BoulderFling: a cartoon climber flinging up a speed wall of bright holds, with the words Fling. Catch. Top out.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" hreflang="en" href="https://selahattincincin.github.io/boulderfling-site/">
@@ -17,37 +25,38 @@
 <link rel="alternate" hreflang="tr" href="https://selahattincincin.github.io/boulderfling-site/tr/">
 <link rel="alternate" hreflang="x-default" href="https://selahattincincin.github.io/boulderfling-site/">
 </head>
-<body>
-<nav class="topnav">
-  <a class="navbrand" href="index.html">BOULDERFLING</a>
-  <div class="navlinks">
-    <a href="index.html#play">Play it</a>
-    <a href="index.html#modes">Modes</a>
-    <a href="index.html#support">Support</a>
-    <a href="privacy.html">Privacy</a>
+<body class="home">
+<header class="mast" id="top">
+  <div class="wrap-x mast-row">
+    <p class="today"><a href="#modes"><b class="grade" id="mh-grade">V·</b> <span>Today's route</span> <span class="date" id="mh-date"></span></a></p>
+    <a class="mast-brand" href="index.html"><img src="img/icon.png" alt="" width="34" height="34"><span>BOULDER<em>FLING</em></span></a>
+    <div class="mast-end">
+      <a class="code" href="de/" hreflang="de" title="Deutsch">de</a>
+      <a class="code" href="es/" hreflang="es" title="Español">es</a>
+      <a class="code" href="fr/" hreflang="fr" title="Français">fr</a>
+      <a class="code" href="tr/" hreflang="tr" title="Türkçe">tr</a>
+      <a class="pill" href="https://apps.apple.com/app/id6831315397">App Store</a>
+    </div>
   </div>
-  <div class="langs">
-    <a href="de/" hreflang="de">Deutsch</a>
-    <a href="es/" hreflang="es">Español</a>
-    <a href="fr/" hreflang="fr">Français</a>
-    <a href="tr/" hreflang="tr">Türkçe</a>
-  </div>
-</nav>
+  <nav class="tags wrap-x" aria-label="Sections">
+    <a class="tag jug" href="#play"><small>WALL 01</small>Play</a>
+    <a class="tag pinch" href="#holds"><small>WALL 02</small>Holds</a>
+    <a class="tag crimp" href="#modes"><small>WALL 03</small>Modes</a>
+    <a class="tag sloper" href="#rival"><small>WALL 04</small>Pacer</a>
+    <a class="tag volume" href="#support"><small>WALL 05</small>Support</a>
+  </nav>
+</header>
 
-<header class="hero" id="top">
+<main>
+<section class="hero full">
   <div class="splat s1"></div><div class="splat s2"></div><div class="splat s3"></div><div class="splat s4"></div>
-  <div class="wrap hero-grid">
+  <div class="wrap-x hero-grid">
     <div class="hero-copy">
       <h1 class="logo"><span>BOULDER</span><span class="logo-b">FLING</span></h1>
       <p class="tagline">Fling. Catch. Top out.</p>
-      <p class="lead">A cute, determined climber. A 15 m speed wall. A pacer in the next lane who <strong>does not wait</strong>. Pull back, let go, and chain PERFECT catches into FLOW.</p>
-      <div class="cta">
-        <a class="btn primary" href="#play">Try it in your browser</a>
-        <a class="btn ghost" href="#modes">See the modes</a>
-      </div>
       <p class="store">
         <a class="appstore" href="https://apps.apple.com/app/id6831315397"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="162" height="54"></a>
-        <span class="store-note">Free on the App Store · iPhone &amp; iPad · iOS 18 or later</span>
+        <a class="try" href="#play">Try it in your browser ↓</a>
       </p>
       <ul class="chips">
         <li>iPhone &amp; iPad</li>
@@ -58,189 +67,136 @@
         <li>5 languages</li>
       </ul>
     </div>
-    <div class="hero-wall" aria-hidden="true">
-      <div class="wall">
-        <div class="lane">
-          <i class="h jug" style="left:28%;bottom:8%"></i><i class="h pinch" style="left:62%;bottom:20%"></i>
-          <i class="h crimp" style="left:30%;bottom:33%"></i><i class="h jug" style="left:66%;bottom:46%"></i>
-          <i class="h sloper" style="left:34%;bottom:59%"></i><i class="h pinch" style="left:60%;bottom:72%"></i>
-          <i class="h volume" style="left:40%;bottom:84%"></i><i class="buzzer" style="left:50%;bottom:95%"></i>
-          <div class="climber you"><i class="head"></i><i class="body"></i></div>
-        </div>
-        <div class="lane">
-          <i class="h jug" style="left:28%;bottom:8%"></i><i class="h pinch" style="left:62%;bottom:20%"></i>
-          <i class="h crimp" style="left:30%;bottom:33%"></i><i class="h jug" style="left:66%;bottom:46%"></i>
-          <i class="h sloper" style="left:34%;bottom:59%"></i><i class="h pinch" style="left:60%;bottom:72%"></i>
-          <i class="h volume" style="left:40%;bottom:84%"></i><i class="buzzer" style="left:50%;bottom:95%"></i>
-          <div class="climber bot"><i class="head"></i><i class="body"></i></div>
-        </div>
-      </div>
-      <div class="pad"></div>
+    <div class="hero-phone">
+      <div class="phone"><img src="img/shots/en/01_speed.webp" alt="SPEED WALL" width="600" height="1305" fetchpriority="high"></div>
+      <i class="h jug f1" aria-hidden="true"></i><i class="h crimp f2" aria-hidden="true"></i><i class="h sloper f3" aria-hidden="true"></i><i class="h volume f4" aria-hidden="true"></i>
+      <span class="stk y s-a" aria-hidden="true">DYNO!</span>
+      <span class="stk b s-b" aria-hidden="true">FLOW</span>
     </div>
   </div>
-</header>
+</section>
 
-<main>
-  <section class="band" id="play">
-    <div class="wrap">
-      <h2 class="big">PLAY IT RIGHT HERE.</h2>
-      <p class="sub">The real mechanic in miniature. Drag back from anywhere on the wall and let go to fling. Reach the buzzer before the bot does.</p>
-      <div class="demo">
-        <canvas id="demo" width="360" height="520" aria-label="Mini BoulderFling: drag to fling the climber up the wall"></canvas>
-        <div class="demo-side">
-          <div class="score"><span class="who you">YOU</span><div class="bar"><i id="barYou"></i></div></div>
-          <div class="score"><span class="who bot">BOT</span><div class="bar"><i id="barBot"></i></div></div>
-          <div class="clock" id="clock">0.00</div>
-          <p class="demo-hint" id="demoMsg">Drag down and release to fling. Catch the next hold.</p>
-          <button class="btn primary" id="demoStart" type="button">Start</button>
-        </div>
+<section class="board-band" id="play">
+  <div class="wrap-x">
+    <p class="tag jug"><small>WALL 01</small>Play</p>
+    <h2 class="big">PLAY IT RIGHT HERE.</h2>
+    <div class="demo">
+      <canvas id="demo" width="360" height="520" aria-label="Mini BoulderFling: drag to fling the climber up the wall"></canvas>
+      <div class="demo-side">
+        <div class="score"><span class="who you">YOU</span><div class="bar"><i id="barYou"></i></div></div>
+        <div class="score"><span class="who bot">BOT</span><div class="bar"><i id="barBot"></i></div></div>
+        <div class="clock" id="clock">0.00</div>
+        <p class="demo-hint" id="demoMsg" role="status">Drag down and release to fling. Catch the next hold.</p>
+        <button class="btn primary" id="demoStart" type="button">Start</button>
+        <p class="boost-row"><span>Go faster</span> <b>FLOW</b> <b>DYNO</b> <b>TAP TO FLING</b> <b>CHALK &amp; ADRENALINE</b></p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band alt" id="moves">
-    <div class="wrap">
-      <h2 class="big">FLING. CATCH. TOP OUT.</h2>
-      <div class="cards three">
-        <article class="card">
-          <div class="glyph fling"></div>
-          <h3>FLING</h3>
-          <p>Hanging on a hold, pull your finger back anywhere on the screen. The climber crouches, the dotted trajectory appears. Let go and they <strong>leap the opposite way</strong>. Longer pull, bigger leap.</p>
-        </article>
-        <article class="card">
-          <div class="glyph catch"></div>
-          <h3>CATCH</h3>
-          <p>Pass through a hold and you grab it. Dead centre is <strong>PERFECT</strong>, close is GOOD, the edge is SLOPPY and burns pump. Four PERFECTs in a row light up <strong>FLOW</strong>.</p>
-        </article>
-        <article class="card">
-          <div class="glyph top"></div>
-          <h3>TOP OUT</h3>
-          <p>Hit the buzzer at the top. On the speed wall the clock stops; in Boulder you earn stars for topping, not falling and beating par. Then: <strong>one more try</strong>.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section class="board-band rock" id="holds">
+  <div class="wrap-x">
+    <p class="tag pinch"><small>WALL 02</small>Holds</p>
+    <h2 class="big">COLOUR TELLS YOU THE HOLD.</h2>
+    <ul class="holds">
+      <li class="hold-card"><i class="h jug"></i><b>Jug</b><span>Big, friendly, rests you</span></li>
+      <li class="hold-card"><i class="h pinch"></i><b>Pinch</b><span>Honest. Mild pump</span></li>
+      <li class="hold-card"><i class="h crimp"></i><b>Crimp</b><span>Tiny. Tires you fast</span></li>
+      <li class="hold-card"><i class="h sloper"></i><b>Sloper</b><span>Only holds a PERFECT</span></li>
+      <li class="hold-card"><i class="h volume"></i><b>Volume</b><span>Huge and restful</span></li>
+    </ul>
+  </div>
+</section>
 
-  <section class="band" id="holds">
-    <div class="wrap">
-      <h2 class="big">COLOUR TELLS YOU THE HOLD.</h2>
-      <p class="sub">Hanging costs forearm pump on the small ones and gives it back on the big ones. Every fling costs a little. Full pump means your hand opens.</p>
-      <div class="holds">
-        <div class="hold-card"><i class="h jug"></i><b>Jug</b><span>Big, friendly, rests you</span></div>
-        <div class="hold-card"><i class="h pinch"></i><b>Pinch</b><span>Honest. Mild pump</span></div>
-        <div class="hold-card"><i class="h crimp"></i><b>Crimp</b><span>Tiny. Tires you fast</span></div>
-        <div class="hold-card"><i class="h sloper"></i><b>Sloper</b><span>Only holds a PERFECT</span></div>
-        <div class="hold-card"><i class="h volume"></i><b>Volume</b><span>Huge and restful</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band alt" id="modes">
-    <div class="wrap">
+<section class="board-band" id="modes" data-mode="0">
+  <div class="wrap-x stage-grid">
+    <div>
+      <p class="tag crimp"><small>WALL 03</small>Modes</p>
       <h2 class="big">SIX WAYS UP.</h2>
-      <ol class="modes">
-        <li class="mode">
-          <span class="num">01</span>
-          <div><h3>SPEED WALL </h3><p>The standard 15 m route, inspired by competition speed climbing. Three beeps, then GO; fling before the beep and it's a <strong>false start</strong>. A pacer climbs the lane next to you: Rookie, Pro, Legend, or the <strong>ghost</strong> of your own best run. Splits at 5 and 10 m, bronze to gold medals.</p></div>
-        </li>
-        <li class="mode">
-          <span class="num">02</span>
-          <div><h3>BOULDER </h3><p>Short, intense problems from V0 to V10: eleven hand-set signature problems plus seeded ones. Few holds, a par time and three attempts. Fragile holds snap behind you, ice only takes a PERFECT, chalk bags widen your next catches. Top it, top it clean, top it fast: three stars.</p></div>
-        </li>
-        <li class="mode">
-          <span class="num">03</span>
-          <div><h3>ENDLESS ASCENT </h3><p>A wall that never ends and never repeats. Holds shrink, gaps widen, gusts of wind push your flings, the gym turns to rock, ice and night. Quickdraws clip you in for one more fall; adrenaline slows time when the pump bar is red. Score is height times combo. With Summit Pass you can start from any zone you have already reached.</p></div>
-        </li>
-        <li class="mode">
-          <span class="num">04</span>
-          <div><h3>DAILY ROUTE </h3><p>Every day one seeded problem, the same for everyone, V2 on Mondays up to V8 at the weekend. Keep the streak alive. With Summit Pass you can also play the routes of the last 7 days.</p></div>
-        </li>
-        <li class="mode">
-          <span class="num">05</span>
-          <div><h3>2 PLAYERS, 1 PHONE </h3><p>Left thumb, right thumb, two lanes, one buzzer. Nothing to set up.</p></div>
-        </li>
-        <li class="mode">
-          <span class="num">06</span>
-          <div><h3>ROUTE BUILDER </h3><p>Tap holds onto the wall, drag them around, pick the type, test it, and send it to a friend from the share sheet. They copy the message and tap Paste in the Route Builder tab.</p></div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band" id="rival">
-    <div class="wrap">
-      <h2 class="big">THE PACER NEXT DOOR.</h2>
-      <p class="sub">Not online, not a recording: a climber that runs in the same simulation as you, with its own reaction time, aim and nerves. Pick the one that scares you a little.</p>
-      <div class="cards three four">
-        <article class="card tier rookie">
-          <h3>ROOKIE</h3>
-          <p>Slow and wobbly, slips now and then. Good company while you learn the wall.</p>
-          <dl><dt>Tops out in</dt><dd>≈ 14 s</dd></dl>
-        </article>
-        <article class="card tier pro">
-          <h3>PRO</h3>
-          <p>Steady hands, few mistakes, the occasional skipped hold.</p>
-          <dl><dt>Tops out in</dt><dd>≈ 9 s</dd></dl>
-        </article>
-        <article class="card tier legend">
-          <h3>LEGEND</h3>
-          <p>Skips holds whenever it can and barely hesitates. Close to the world record.</p>
-          <dl><dt>Tops out in</dt><dd>≈ 6 s</dd></dl>
-        </article>
-        <article class="card tier ghost">
-          <h3>GHOST</h3>
-          <p>Your own best run, fling for fling. Beat yourself.</p>
-          <dl><dt>Tops out in</dt><dd>your record</dd></dl>
-        </article>
+      <div class="tabs" role="group" aria-label="Modes, one screen each">
+        <button type="button" data-shot="img/shots/en/01_speed.webp"><span>01</span>SPEED WALL</button>
+        <button type="button" data-shot="img/shots/en/02_boulder.webp"><span>02</span>BOULDER</button>
+        <button type="button" data-shot="img/shots/en/03_endless.webp"><span>03</span>ENDLESS ASCENT</button>
+        <button type="button" data-shot="img/shots/en/06_menu.webp"><span>04</span>DAILY ROUTE</button>
+        <button type="button" data-shot="img/shots/en/04_versus.webp"><span>05</span>2 PLAYERS, 1 PHONE</button>
+        <button type="button" data-shot="img/shots/en/08_editor.webp"><span>06</span>ROUTE BUILDER</button>
       </div>
+      <p class="new-row"><span>New in 3.0</span> <b>+ Fling School</b> <b>+ Weekly Speed Wall</b></p>
     </div>
-  </section>
-
-  <section class="band alt" id="boosts">
-    <div class="wrap">
-      <h2 class="big">GO FASTER.</h2>
-      <ul class="boosts">
-        <li><b>FLOW</b><span>Four PERFECT catches in a row: six seconds of bigger catch zones, faster flings and no pump.</span></li>
-        <li><b>DYNO</b><span>Hold a full pull for half a second and the band glows red: a longer leap for a bit of pump.</span></li>
-        <li><b>TAP TO FLING</b><span>Tap a hold and the climber aims for it. Quick and accessible, but PERFECT is harder that way.</span></li>
-        <li><b>CHALK &amp; ADRENALINE</b><span>In Endless: chalk bags widen your next five catches, a quickdraw clips you in for one more fall, and adrenaline slows time once when the pump bar is red.</span></li>
-      </ul>
+    <div class="stage-phone">
+      <div class="phone tunnel"><img src="img/shots/en/01_speed.webp" alt="SPEED WALL" width="600" height="1305" loading="lazy"></div>
+      <button class="pp" type="button" aria-pressed="false" data-pause="Pause" data-play="Play" aria-label="Pause"></button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band" id="pass">
-    <div class="wrap">
+<section class="board-band" id="rival">
+  <div class="wrap-x">
+    <p class="tag sloper"><small>WALL 04</small>Pacer</p>
+    <h2 class="big">THE PACER NEXT DOOR.</h2>
+    <ol class="tiers">
+      <li class="tier rookie"><b>ROOKIE</b><span>≈ 14 s</span></li>
+      <li class="tier pro"><b>PRO</b><span>≈ 9 s</span></li>
+      <li class="tier legend"><b>LEGEND</b><span>≈ 6 s</span></li>
+      <li class="tier ghost"><b>GHOST</b><span>your record</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="board-band night" id="pass">
+  <div class="wrap-x stage-grid flip">
+    <div class="stage-phone">
+      <div class="phone"><img src="img/shots/en/11_pass.webp" alt="SUMMIT PASS." width="600" height="1305" loading="lazy"></div>
+    </div>
+    <div>
+      <p class="tag purple"><small>★</small>Summit Pass</p>
       <h2 class="big">SUMMIT PASS.</h2>
       <p class="sub">One optional, one-time purchase. It adds looks and extras; nothing in it makes you climb faster.</p>
-      <ul class="boosts">
-        <li><b>CLIMBER STUDIO</b><span>Every colour, hair style, extra and victory pose, plus aim trails and catch puffs: stars, hearts, diamonds, confetti, sparkle.</span></li>
-        <li><b>WALL THEMES</b><span>Granite, sandstone and neon night for Speed, Boulder, Daily and 2 Players.</span></li>
-        <li><b>CRAG PACK</b><span>20 hand-set problems, and every boulder grade open from the start.</span></li>
-        <li><b>DAILY ARCHIVE</b><span>Missed a day? Play the daily routes of the last 7 days.</span></li>
-        <li><b>ZONE START</b><span>Start Endless from Rock (30 m), Ice (60 m) or Night (90 m) once you have reached that height.</span></li>
-        <li><b>ROUTES &amp; GHOSTS</b><span>Save every route you build (free: 3) and race the ghost of your best run on every rival tier.</span></li>
+      <ul class="pass-list">
+        <li>CLIMBER STUDIO</li>
+        <li>WALL THEMES</li>
+        <li>CRAG PACK</li>
+        <li>DAILY ARCHIVE</li>
+        <li>ZONE START</li>
+        <li>ROUTES &amp; GHOSTS</li>
       </ul>
-      <p class="sub pass-note">One-time payment through the App Store, shareable with your family. No subscription.</p>
+      <p class="sub small">One-time payment through the App Store, shareable with your family. No subscription.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band alt" id="just">
-    <div class="wrap">
-      <h2 class="big">JUST CLIMBING.</h2>
-      <ul class="nope">
-        <li><s>Ads</s></li>
-        <li><s>Accounts</s></li>
-        <li><s>Tracking</s></li>
-        <li><s>Pay-to-win</s></li>
-      </ul>
-      <p class="sub">Everything that makes you climb is free. The one purchase, Summit Pass, is a one-time unlock for outfits, wall themes, the Crag Pack, the daily archive, zone starts, unlimited editor routes and a ghost per rival tier. The Game Center leaderboard is optional and off until you turn it on.</p>
-    </div>
-  </section>
+<section class="board-band" id="just">
+  <div class="wrap-x">
+    <h2 class="big">JUST CLIMBING.</h2>
+    <ul class="nope">
+      <li><s>Ads</s></li>
+      <li><s>Accounts</s></li>
+      <li><s>Tracking</s></li>
+      <li><s>Pay-to-win</s></li>
+    </ul>
+  </div>
+</section>
 
-  <section class="band" id="support">
-    <div class="wrap">
+<section class="top-out" aria-labelledby="top-h">
+  <div class="wrap-x">
+    <span class="buzzer-big" aria-hidden="true"></span>
+    <p class="tag jug"><small>★</small>Top out</p>
+    <h2 class="big huge" id="top-h">GRAB A HOLD.</h2>
+    <p class="store center">
+      <a class="appstore" href="https://apps.apple.com/app/id6831315397"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="162" height="54"></a>
+    </p>
+    <p class="store-note">Free on the App Store · iPhone &amp; iPad · iOS 18 or later</p>
+  </div>
+</section>
+
+<section class="board-band support" id="support">
+  <div class="wrap-x support-grid">
+    <div>
+      <p class="tag volume"><small>WALL 05</small>Support</p>
       <h2 class="big">NEED A HAND?</h2>
       <p class="sub">Email <a href="mailto:selahattincincin@gmail.com">selahattincincin@gmail.com</a> and you'll get a personal reply, usually within a couple of days. Please include your iPhone model and iOS version.</p>
+    </div>
+    <div>
       <details>
         <summary>What's new in version 3.0?</summary>
         <p><strong>Fling School</strong>: ten short lessons, one move each, from your first fling to dynos, ice and wind, with up to three stars per lesson. <strong>Weekly Speed Wall</strong>: a new 15 m wall every Monday, the same for everyone, raced against the Pro pacer, with its own weekly Game Center leaderboard. Plus three new achievements.</p>
@@ -278,21 +234,12 @@
         <p>English, Turkish, German, Spanish and French, including the announcer voice. The game follows your iPhone language.</p>
       </details>
     </div>
-  </section>
-
-  <section class="band alt cta-band">
-    <div class="wrap">
-      <h2 class="big">GRAB A HOLD.</h2>
-      <p class="sub">BoulderFling is free on the App Store. Or try the wall above first.</p>
-      <p class="store center">
-        <a class="appstore" href="https://apps.apple.com/app/id6831315397"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="162" height="54"></a>
-      </p>
-      <a class="btn ghost" href="#play">Try it in your browser</a>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
 
 <script src="demo.js" data-you="YOU" data-bot="BOT" data-win="You topped out in {time} s. The bot is still climbing." data-lose="The bot topped out in {time} s. One more try?" data-fall="Whoa! Back on the last hold." data-hint="Drag down and release to fling. Catch the next hold." data-go="GO! Fling!"></script>
+<script src="site.js" data-locale="en"></script>
 <footer>
   <div class="wrap foot">
     <span class="logo-sm">BOULDERFLING</span>
