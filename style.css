@@ -323,3 +323,15 @@ a.tag:hover { color: var(--outline); transform: rotate(0) translateY(-2px); }
 .new-row b, .hero.full .chips li { text-transform: none; }
 .hero.full .chips li { letter-spacing: 0.02em; font-size: 0.82rem; }
 @media (max-width: 820px) { .hero.full .splat.s1 { display: none; } }
+
+/* Sürüm geçmişi (Beadfever düzeni) */
+.versions .releases { list-style: none; margin: 14px 0 0; padding: 0; }
+.versions .release { border-top: 1px dashed var(--line); padding: 14px 0; }
+.versions .release:first-child { border-top: 0; padding-top: 4px; }
+.versions .release-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.65rem; }
+.versions .release-head h3 { margin: 0; font-size: 1rem; font-weight: 800; color: var(--fg); }
+.versions .ver { font: 900 italic 0.82rem/1 var(--display); padding: 0.28rem 0.55rem; border-radius: 999px; background: var(--jug); color: var(--outline); }
+.versions .tag { font: 800 0.7rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.04em; padding: 0.28rem 0.55rem; border-radius: 999px; background: rgba(183, 156, 255, 0.2); border: 1px solid rgba(183, 156, 255, 0.55); color: #e6ddff; transform: none; }
+.versions .date { font-size: 0.8rem; color: var(--muted); margin-left: auto; }
+.versions .changes ul { margin: 0.55rem 0 0; padding-left: 1.15rem; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.versions .changes li { margin-bottom: 0.2rem; }
